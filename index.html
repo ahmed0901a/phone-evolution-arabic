@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="رحلة تعليمية تفاعلية تستكشف تطور الهاتف المحمول عبر الزمن.">
+  <title>رحلة الهاتف عبر الزمن</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="الصفحة الرئيسية"><span class="brand-icon">📱</span><span>رحلة الهاتف<br><small>عبر الزمن</small></span></a>
+    <button id="installBtn" class="install-btn" hidden>تثبيت التطبيق</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">موسوعة تفاعلية مبسطة</span>
+        <h1>من مكالمة واحدة<br>إلى عالم في جيبك</h1>
+        <p>اكتشف كيف انتقل الهاتف من جهاز ضخم للمكالمات إلى رفيق رقمي يجمع المعرفة والتواصل والتصوير والذكاء الاصطناعي.</p>
+        <a class="primary-link" href="#timeline">ابدأ الرحلة <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="رسم توضيحي لهواتف من أجيال مختلفة">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="old-phone"><div class="old-screen"></div><div class="old-keypad">● ● ●<br>● ● ●<br>● ● ●</div></div>
+        <div class="new-phone"><div class="new-screen"><span>09:41</span><b>✦</b><i>● ● ●</i></div></div>
+        <span class="spark s1">✦</span><span class="spark s2">✧</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="معلومات سريعة">
+      <div><strong>1973</strong><span>أول مكالمة محمولة باليد</span></div>
+      <div><strong>7</strong><span>محطات في الرحلة</span></div>
+      <div><strong>5</strong><span>أسئلة لاختبار معرفتك</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab active" data-tab="timeline">الرحلة الزمنية</button>
+      <button class="tab" data-tab="compare">قارن</button>
+      <button class="tab" data-tab="quiz">اختبر نفسك</button>
+      <button class="tab" data-tab="about">عن المشروع</button>
+    </nav>
+
+    <section id="timeline" class="panel active" data-panel="timeline">
+      <div class="section-heading"><div><span class="eyebrow">محطات تاريخية</span><h2>رحلة عبر الأجيال</h2></div><span id="stageCount" class="counter">1 / 7</span></div>
+      <div id="timelineNav" class="timeline-nav" aria-label="اختر مرحلة"></div>
+      <article class="stage-card">
+        <div class="stage-visual" id="stageVisual"><div class="visual-phone classic">M</div><span class="visual-year">1973</span></div>
+        <div class="stage-content">
+          <span id="stageYear" class="year-label">1973</span>
+          <h3 id="stageTitle">بداية الهاتف المحمول</h3>
+          <p id="stageDescription"></p>
+          <h4>أبرز الخصائص</h4>
+          <ul id="stageFeatures"></ul>
+          <div class="fact-box"><b>💡 هل تعلم؟</b><p id="stageFact"></p></div>
+          <div class="stage-actions"><button id="prevStage" class="secondary-btn">السابق</button><button id="nextStage" class="primary-btn">المرحلة التالية ←</button></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" data-panel="compare">
+      <div class="section-heading"><div><span class="eyebrow">كيف تغيّر الهاتف؟</span><h2>من الماضي إلى الحاضر</h2></div></div>
+      <p class="section-intro">قارن بين الهاتف المحمول التجاري المبكر والهاتف الذكي الحديث.</p>
+      <div class="compare-grid">
+        <article class="compare-card"><div class="compare-icon retro">☎</div><span class="year-label">1983–1984</span><h3>Motorola DynaTAC 8000X</h3><p>جهاز محمول مخصص أساسًا للمكالمات الصوتية، كبير وثقيل بمعايير اليوم.</p></article>
+        <article class="compare-card"><div class="compare-icon modern">▣</div><span class="year-label">اليوم</span><h3>الهاتف الذكي</h3><p>حاسوب صغير يتيح الاتصال والتصوير والتصفح والتعلم وتشغيل التطبيقات.</p></article>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>الهاتف المبكر</th><th>الهاتف الحديث</th></tr></thead><tbody>
+        <tr><td>الاستخدام الأساسي</td><td>المكالمات</td><td>مهام متعددة</td></tr><tr><td>طريقة الإدخال</td><td>أزرار فعلية</td><td>شاشة لمسية غالبًا</td></tr><tr><td>التصوير</td><td>غير متوفر</td><td>كاميرات متقدمة</td></tr><tr><td>الإنترنت</td><td>غير متوفر</td><td>اتصال واسع وسريع</td></tr><tr><td>التطبيقات</td><td>غير متوفرة بالشكل الحديث</td><td>منظومة تطبيقات متنوعة</td></tr>
+      </tbody></table></div>
+      <p class="note">ملاحظة: المقارنة عامة؛ فمواصفات الهواتف تختلف باختلاف الطراز والسنة.</p>
+    </section>
+
+    <section class="panel" data-panel="quiz">
+      <div class="section-heading"><div><span class="eyebrow">تحدّي المعرفة</span><h2>اختبر معلوماتك</h2></div><span class="counter" id="quizProgress">5 أسئلة</span></div>
+      <div id="quizArea"></div>
+      <div id="quizResult" class="result-box" hidden></div>
+      <button id="submitQuiz" class="primary-btn wide">اعرض نتيجتي</button>
+      <button id="retryQuiz" class="secondary-btn wide" hidden>إعادة الاختبار</button>
+    </section>
+
+    <section class="panel" data-panel="about">
+      <div class="section-heading"><div><span class="eyebrow">عن التجربة</span><h2>المعرفة تتطور… وكذلك أدواتها</h2></div></div>
+      <p class="section-intro">«رحلة الهاتف عبر الزمن» مشروع تعليمي عربي يقدّم محطات مختارة من تاريخ الهاتف المحمول بطريقة مبسطة وتفاعلية.</p>
+      <div class="about-box"><b>إعداد وتطوير</b><p>اكتب اسمك هنا قبل نشر المشروع.</p><label for="creatorName">اسم المطوّر</label><input id="creatorName" maxlength="60" placeholder="اسمك أو اسم فريقك"><button id="saveName" class="secondary-btn">حفظ الاسم على هذا الجهاز</button><p id="savedName" class="saved-name" aria-live="polite"></p></div>
+      <h3>مصادر إضافية للتوسع</h3>
+      <ul class="sources">
+        <li><a href="https://www.motorola.com/us/about/motorola-history" target="_blank" rel="noopener">تاريخ موتورولا</a></li>
+        <li><a href="https://www.britannica.com/technology/cell-phone" target="_blank" rel="noopener">موسوعة بريتانيكا: الهاتف المحمول</a></li>
+        <li><a href="https://www.computerhistory.org/" target="_blank" rel="noopener">متحف تاريخ الحاسوب</a></li>
+        <li><a href="https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" target="_blank" rel="noopener">إعلان آيفون عام 2007</a></li>
+      </ul>
+      <p class="note">المحتوى تعليمي تمهيدي، ويمكن توسيعه بإضافة صور موثقة ومراجع تفصيلية لكل محطة.</p>
+    </section>
+  </main>
+
+  <footer><span>رحلة الهاتف عبر الزمن</span><span>تعلّم • اكتشف • اختبر</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

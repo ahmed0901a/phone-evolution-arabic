@@ -1,0 +1,16 @@
+{
+  "name": "رحلة الهاتف عبر الزمن",
+  "short_name": "رحلة الهاتف",
+  "description": "تطبيق تعليمي عربي تفاعلي عن تطور الهاتف المحمول.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fb",
+  "theme_color": "#102b46",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
