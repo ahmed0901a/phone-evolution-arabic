@@ -50,6 +50,13 @@ footer{background:linear-gradient(120deg,#08192b,#12385a);font-weight:700}
 .yes{color:#16804a;font-weight:800}.no{color:#a7b4bf}
 @media(prefers-reduced-motion:no-preference){.spin{transform-origin:160px 160px;animation:spin 70s linear infinite}.spin.rev{animation-direction:reverse;animation-duration:100s}@keyframes spin{to{transform:rotate(360deg)}}.panel.active{animation:fade .4s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.dev,.vs-card,.stats div{transition:transform .2s,box-shadow .2s}.dev:hover,.vs-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #17354c18}}
 @media(max-width:700px){.hero-art{height:230px}.vs{grid-template-columns:1fr 1fr}.vs-mark{display:none}.vs-card .dev-img{height:90px}.vs-card .dev-img .art{width:70px;height:80px}.tabs{top:76px}}
+.spec{font-weight:800;color:var(--navy);font-size:13px}.dev p.spec{color:var(--navy);margin:4px 0}.dev[data-id]{cursor:pointer}.more{color:var(--blue)!important;font-size:12px!important;font-weight:800}
+.bar-row.wide{grid-template-columns:150px 1fr 74px}
+.noscroll{overflow:hidden}.modal{position:fixed;inset:0;background:#06121fd0;z-index:100;display:grid;place-items:center;padding:14px;overflow:auto}.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:22px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px}.modal-box h2{margin:6px 0 0;color:var(--navy)}.modal-x{float:left;background:var(--navy);color:#fff;border:0;border-radius:99px;padding:6px 16px;font-weight:800;cursor:pointer}
+.dev-img.big{height:180px;margin-top:6px}.dev-img.big .art{width:130px;height:156px}.lead{font-size:16px;line-height:1.8}
+.fact{background:#f3f8fb;border-right:4px solid var(--gold);border-radius:10px;padding:8px 12px;margin:8px 0}.fact b{color:var(--navy);font-size:13px}.fact p{margin:2px 0 0;font-size:14px}
+.lnk{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:99px;padding:2px 11px;font-weight:800;cursor:pointer;margin:2px}
 
 </style>
 </head>
@@ -72,15 +79,14 @@ footer{background:linear-gradient(120deg,#08192b,#12385a);font-weight:700}
 
     <section class="stats" aria-label="معلومات سريعة">
       <div><strong>1973</strong><span>أول مكالمة محمولة باليد</span></div>
-      <div><strong>15</strong><span>جهازًا في قاعدة البيانات</span></div>
+      <div><strong>36</strong><span>جهازًا وهاتفًا ومعالجًا</span></div>
       <div><strong>11</strong><span>جينًا تقنيًا</span></div>
     </section>
-
-    <div class="brands"><small>شركات وأجهزة في قاعدة بيانات المنصة</small><span>APPLE</span><span>MOTOROLA</span><span>IBM</span><span>SAMSUNG</span><span>GOOGLE</span><span>META</span><span>SONY</span><span>KODAK</span><span>FITBIT</span><span>HTC</span><span>SHARP</span><span>LEVI&#39;S</span></div>
 
     <nav class="tabs" aria-label="أقسام المنصة">
       <button class="tab active" data-tab="timeline">الرحلة الزمنية</button>
       <button class="tab" data-tab="devices">الأجهزة</button>
+      <button class="tab" data-tab="phones">موسوعة الهواتف</button>
       <button class="tab" data-tab="compare">قارن</button>
       <button class="tab" data-tab="system">المنظومة</button>
       <button class="tab" data-tab="lab">المختبر</button>
@@ -113,6 +119,11 @@ footer{background:linear-gradient(120deg,#08192b,#12385a);font-weight:700}
       <p class="section-intro">لكل جهاز شركته وإصداراته وجيناته. الرسوم توضيحية صُممت لهذه المنصة وليست صور منتجات.</p>
       <div id="catFilter" class="timeline-nav"></div><div id="deviceList" class="dev-grid"></div>
       
+    </section>
+
+    <section class="panel" data-panel="phones">
+      <div class="section-heading"><div><span class="eyebrow">الموسوعة</span><h2>هواتف ومعالجات صنعت التاريخ</h2></div></div>
+      <div id="encNav" class="timeline-nav"></div><div id="encBody"></div>
     </section>
 
     <section class="panel" data-panel="compare">
@@ -165,6 +176,7 @@ footer{background:linear-gradient(120deg,#08192b,#12385a);font-weight:700}
   </main>
 
   <footer><span>جينوم التقنية</span><span>تطوير أحمد أبوجراد</span></footer>
+  <div id="devModal" class="modal" hidden></div>
   <script>
 const GENES={call:["الاتصال الصوتي"],audio:["الصوت"],screen:["الشاشة"],touch:["اللمس"],cam:["الكاميرا"],net:["الإنترنت"],sense:["الحسّاسات"],compute:["المعالجة"],wear:["الارتداء"],immerse:["الانغماس"],ai:["الذكاء الاصطناعي"]};
 const CATS={phone:"هواتف",pc:"حواسيب وكاميرات",vr:"واقع افتراضي ومعزز",wear:"ملبوسات ذكية"};
@@ -184,6 +196,49 @@ const DEVICES=[
 {id:"jkt",n:"الجاكيت الذكي",c:"wear",t:"jkt",y:2017,co:"Levi's بالتعاون مع Google",m:"Levi's Commuter Trucker Jacket مع Jacquard (2017)",g:["wear","touch","net"],p:["iph"],d:"خيوط موصلة تتحكم بالهاتف بلمسة على الكم."},
 {id:"quest",n:"نظارة VR مستقلة",c:"vr",t:"quest",y:2019,co:"Meta (Oculus)",m:"Oculus Quest (2019)؛ Quest 2 (2020)؛ Quest 3 (2023)",g:["immerse","screen","sense","compute","wear","cam","net","audio"],p:["vr","iph"],d:"تجربة انغماس كاملة دون حاسوب أو كابل."},
 {id:"ai",n:"هاتف الذكاء الاصطناعي",c:"phone",t:"smartai",y:2020,co:"Google وSamsung وApple",m:"Pixel 6 بمعالج Tensor (2021)؛ Galaxy S24 مع Galaxy AI (2024)",g:["call","audio","screen","touch","cam","net","sense","compute","ai"],p:["iph"],d:"منذ نحو 2020 صارت المعالجة الذكية للصور والصوت واللغة جزءًا أساسيًا من الهاتف."}
+];
+const EXTRA={
+tel:{s:"إشارة كهربائية تماثلية عبر سلك نحاسي",w:"حوّل المسافة إلى مكالمة، وأسّس شبكات الاتصال التي بُنيت عليها كل الأجهزة اللاحقة."},
+cam:{s:"دقة 0.01 ميغابكسل (100×100) وتسجيل على شريط كاسيت",w:"كسر حاجز الفيلم الكيميائي، وصارت الصورة بيانات يمكن تخزينها ومعالجتها."},
+pc:{s:"معالج Intel 8088 بتردد 4.77 ميغاهرتز",w:"نقل المعالجة من المختبرات إلى المكاتب والبيوت، فصار للأفراد جهاز يبرمجونه."},
+dyn:{s:"قارب وزنه كيلوغرامًا، وعمل على شبكة تماثلية (AMPS)",w:"أثبت أن الاتصال يمكن أن يتبع الشخص بدل المكان."},
+sim:{s:"معالج متوافق مع x86 بتردد 16 ميغاهرتز وذاكرة 1 ميغابايت",w:"رسم النموذج الذي جاء لاحقًا: هاتف يعمل كحاسوب صغير بشاشة لمس."},
+cph:{s:"كاميرا بدقة 110 آلاف بكسل",w:"حوّل الهاتف إلى جهاز للتوثيق ومشاركة الصور، وبدأت ثقافة الصورة الفورية."},
+iph:{s:"معالج ARM11 بتردد 412 ميغاهرتز وكاميرا 2 ميغابكسل",w:"أعاد تعريف الهاتف: لمس مباشر ومتجر تطبيقات جعل الهاتف منصة لا جهازًا."},
+fit:{s:"مقياس تسارع ثلاثي المحاور يعدّ الخطوات",w:"أدخل قياس الجسد إلى الحياة اليومية: خطوات ونشاط ونوم."},
+glass:{s:"معالج TI OMAP 4430 وكاميرا 5 ميغابكسل",w:"جرّبت الحوسبة أمام العين، وكشفت تحديات الخصوصية والقبول الاجتماعي."},
+watch:{s:"شريحة Apple S1 (نظام كامل في شريحة واحدة)",w:"أظهرت الهاتف على المعصم، ودفعت الأجهزة الصحية نحو القياس المستمر."},
+buds:{s:"شريحة Apple W1 للاتصال اللاسلكي (AirPods الأولى)",w:"حرّرت الصوت من الأسلاك، وصارت الأذن منصة حوسبة."},
+vr:{s:"شاشة 2160×1200 بمعدل 90 هرتز (Rift وVive)",w:"فتحت الانغماس الكامل للمستهلكين، من الألعاب إلى التدريب."},
+jkt:{s:"ألياف موصلة في الكم تنقل اللمس إلى الهاتف",w:"برهنت أن القماش نفسه يمكن أن يكون واجهة تحكم."},
+quest:{s:"Snapdragon 835 في Quest الأول وSnapdragon XR2 في Quest 2",w:"أزالت الحاجز: جهاز واحد بلا حاسوب ولا كابلات، فاقترب الواقع الافتراضي من الجمهور."},
+ai:{s:"معالجات بوحدة عصبية مخصصة (NPU) مثل Tensor وSnapdragon 8 Gen 3 وApple A17 Pro",w:"انتقل الذكاء من السحابة إلى الجهاز، فصارت الترجمة والصورة والصوت تُعالج محليًا."}
+};
+DEVICES.forEach(d=>Object.assign(d,EXTRA[d.id]));
+const PHONES=[
+{n:"DynaTAC 8000X",co:"Motorola",y:1984,t:"brick",k:"شبكة تماثلية (AMPS) ووزن قارب الكيلوغرام",note:"أول هاتف محمول تجاري؛ اعتُمد عام 1983 وطُرح للبيع عام 1984.",nw:"الاتصال المتنقل باليد"},
+{n:"IBM Simon",co:"IBM",y:1994,t:"simon",cpu:"متوافق مع x86 بتردد 16 ميغاهرتز",note:"شاشة لمس وبريد وتقويم وفاكس قبل أن يُسمّى الهاتف الذكي بهذا الاسم.",nw:"شاشة لمس وتطبيقات"},
+{n:"J-SH04",co:"Sharp",y:2000,t:"candy",k:"كاميرا بدقة 110 آلاف بكسل",note:"أول هاتف كاميرا تجاري، طُرح على شبكة J-Phone اليابانية.",nw:"التقاط الصور بالهاتف"},
+{n:"iPhone",co:"Apple",y:2007,t:"smart",cpu:"ARM11 بتردد 412 ميغاهرتز",note:"شاشة 3.5 بوصة متعددة اللمس وكاميرا 2 ميغابكسل وإنترنت كامل.",nw:"شاشة متعددة اللمس بلا لوحة مفاتيح"},
+{n:"HTC Dream (T-Mobile G1)",co:"HTC",y:2008,t:"slide",cpu:"Qualcomm MSM7201A بتردد 528 ميغاهرتز",note:"لوحة مفاتيح منزلقة وشاشة لمس ونظام مفتوح المصدر.",nw:"أول هاتف بنظام أندرويد"},
+{n:"iPhone 4",co:"Apple",y:2010,t:"smart",cpu:"Apple A4 بتردد 1 غيغاهرتز",note:"أول آيفون بتصميم زجاج وإطار معدني وشاشة عالية الكثافة.",nw:"شاشة Retina وكاميرا أمامية للمكالمات المرئية"},
+{n:"Galaxy S",co:"Samsung",y:2010,t:"smart",cpu:"Exynos 3110 (Hummingbird) بتردد 1 غيغاهرتز",note:"بداية سلسلة Galaxy S التي صارت المنافس الأبرز للآيفون.",nw:"شاشة Super AMOLED"},
+{n:"iPhone 5s",co:"Apple",y:2013,t:"smart",cpu:"Apple A7 (64 بت)",note:"نقل معماريات الحواسيب ذات 64 بت إلى جيب المستخدم.",nw:"أول معالج 64 بت في الهواتف وبصمة Touch ID"},
+{n:"iPhone X",co:"Apple",y:2017,t:"notch",cpu:"Apple A11 Bionic مع Neural Engine",note:"أنهى الزر الرئيسي وجعل الشاشة تغطي الواجهة كلها تقريبًا.",nw:"Face ID وشاشة OLED"},
+{n:"Galaxy Fold",co:"Samsung",y:2019,t:"fold",cpu:"Snapdragon 855",note:"أول هاتف قابل للطي يُطرح لجمهور واسع.",nw:"شاشة قابلة للطي"},
+{n:"Pixel 6",co:"Google",y:2021,t:"pro",cpu:"Google Tensor (أول معالج من تصميم جوجل)",note:"معالج مصمم حول المهام الذكية على الجهاز نفسه.",nw:"ذكاء اصطناعي للصوت والصور على الجهاز"},
+{n:"iPhone 15 Pro",co:"Apple",y:2023,t:"pro",cpu:"Apple A17 Pro (3 نانومتر)",note:"معالج بنحو 19 مليار ترانزستور وإطار من التيتانيوم.",nw:"منفذ USB-C وإطار تيتانيوم"},
+{n:"Galaxy S24",co:"Samsung",y:2024,t:"smartai",cpu:"Snapdragon 8 Gen 3 أو Exynos 2400 بحسب السوق",note:"ميزات ذكاء اصطناعي مدمجة في النظام نفسه.",nw:"Galaxy AI: ترجمة فورية ومساعدة في الصور"}
+];
+const CHIPS=[
+{n:"Intel 4004",y:1971,tr:2300,note:"أول معالج دقيق تجاري في شريحة واحدة."},
+{n:"Intel 8086",y:1978,tr:29000,note:"أساس عائلة x86 التي سادت الحواسيب الشخصية."},
+{n:"ARM1",y:1985,tr:25000,note:"أول معالج من تصميم ARM، وأساس فكرة المعالجات المقتصدة للطاقة."},
+{n:"Intel 80386",y:1985,tr:275000,note:"أول معالج x86 بعرض 32 بت."},
+{n:"Intel Pentium",y:1993,tr:3100000,note:"نقل الحواسيب المنزلية إلى عصر الوسائط المتعددة."},
+{n:"Apple A7",y:2013,tr:1000000000,note:"أكثر من مليار ترانزستور؛ أول معالج هاتف بعرض 64 بت."},
+{n:"Apple A11 Bionic",y:2017,tr:4300000000,note:"أول معالج آبل بوحدة عصبية مخصصة للذكاء الاصطناعي."},
+{n:"Apple A17 Pro",y:2023,tr:19000000000,note:"مصنّع بتقنية 3 نانومتر."}
 ];
 
 const stages=[
@@ -248,7 +303,7 @@ function genQ(){
   return mk(String(d.y),shuf(ys).slice(0,3).map(String),`في أي عام ظهر «${d.n}» في قاعدة بيانات المنصة؟`,d.d);
  });
 }
-function newQuiz(){questions=baseQ.concat(genQ());$("#quizProgress").textContent=questions.length+" أسئلة";renderQuiz();}
+function newQuiz(){questions=baseQ.concat(genQ(),phoneQ());$("#quizProgress").textContent=questions.length+" أسئلة";renderQuiz();}
 document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector(`.tab[data-tab="${a.dataset.go}"]`).click();}));
 newQuiz();renderLab();
 
@@ -271,14 +326,32 @@ vr:'<rect class="b" x="12" y="32" width="76" height="38" rx="14"/><circle class=
 quest:'<rect class="b" x="12" y="32" width="76" height="38" rx="14"/><circle class="s" cx="36" cy="51" r="11"/><circle class="s" cx="64" cy="51" r="11"/><path class="l" d="M12 50Q4 50 4 58M88 50Q96 50 96 58"/><circle class="a" cx="24" cy="39" r="2.5"/><circle class="a" cx="76" cy="39" r="2.5"/><rect class="a" x="44" y="62" width="12" height="5" rx="2"/>',
 jkt:'<path class="b" d="M32 14L42 10L50 20L58 10L68 14L90 38L80 52L72 44V90H28V44L20 52L10 38Z"/><path class="l" style="stroke:#a9dcf5" d="M50 20V90"/><rect class="a" x="60" y="50" width="6" height="12" rx="2"/>'
 };
+Object.assign(ART,{
+slide:'<rect class="b" x="30" y="6" width="40" height="52" rx="8"/><rect class="s" x="34" y="11" width="32" height="38" rx="4"/><rect class="m" x="30" y="54" width="40" height="38" rx="8"/>'+D(37,64,4,3,8.5,9),
+fold:'<rect class="b" x="14" y="16" width="36" height="68" rx="6"/><rect class="b" x="50" y="16" width="36" height="68" rx="6"/><rect class="s" x="18" y="20" width="29" height="60" rx="3"/><rect class="s" x="53" y="20" width="29" height="60" rx="3"/><rect class="a" x="48" y="20" width="4" height="60"/>',
+notch:'<rect class="b" x="30" y="8" width="40" height="84" rx="9"/><rect class="s" x="34" y="14" width="32" height="72" rx="5"/><rect class="b" x="42" y="14" width="16" height="5" rx="2.5"/>',
+pro:'<rect class="b" x="30" y="8" width="40" height="84" rx="9"/><rect class="m" x="35" y="13" width="22" height="24" rx="6"/><circle class="s" cx="41" cy="19" r="4"/><circle class="s" cx="51" cy="19" r="4"/><circle class="s" cx="46" cy="30" r="4"/>',
+chip:'<rect class="b" x="24" y="24" width="52" height="52" rx="5"/><rect class="s" x="36" y="36" width="28" height="28" rx="3"/><path class="l" d="M34 12v12M46 12v12M58 12v12M70 12v12M34 76v12M46 76v12M58 76v12M70 76v12M12 34h12M12 46h12M12 58h12M12 70h12M76 34h12M76 46h12M76 58h12M76 70h12"/>'
+});
 const art=t=>`<svg viewBox="0 0 100 100" class="art" role="img" aria-hidden="true">${ART[t]}</svg>`;
 const mini=(t,x,y,s)=>`<svg x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" viewBox="0 0 100 100" class="art">${ART[t]}</svg>`;
 function renderDevices(){
  const f=$("#catFilter");
  f.innerHTML=[["all","الكل"],...Object.entries(CATS)].map(([k,v])=>`<button class="${k===filt?'active':''}" data-c="${k}">${v}</button>`).join("");
  f.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.c;renderDevices();}));
- $("#deviceList").innerHTML=DEVICES.filter(d=>filt==="all"||d.c===filt).sort((a,b)=>a.y-b.y).map(d=>`<article class="dev"><div class="dev-img">${art(d.t)}</div><div class="dev-top"><span class="year-label">${d.y}</span><span class="cat-tag">${CATS[d.c]}</span></div><h3>${d.n}</h3><p class="co">${d.co}</p><p class="models">${d.m}</p><p>${d.d}</p><div class="genes">${d.g.map(chip).join("")}</div>${d.p.length?`<p class="inherit">ورث من: ${d.p.map(p=>byId[p].n).join(" + ")}</p>`:""}</article>`).join("");
+ $("#deviceList").innerHTML=DEVICES.filter(d=>filt==="all"||d.c===filt).sort((a,b)=>a.y-b.y).map(d=>`<article class="dev" data-id="${d.id}" tabindex="0" role="button" aria-label="تفاصيل ${d.n}"><div class="dev-img">${art(d.t)}</div><div class="dev-top"><span class="year-label">${d.y}</span><span class="cat-tag">${CATS[d.c]}</span></div><h3>${d.n}</h3><p>${d.d}</p><p class="spec">${d.s}</p><p class="more">${d.g.length} جينات · اضغط للتفاصيل</p></article>`).join("");
 }
+function openDev(id){
+ const d=byId[id],kids=DEVICES.filter(x=>x.p.includes(id)),lk=i=>`<button class="lnk" data-open="${i}">${byId[i].n}</button>`,m=$("#devModal");
+ m.innerHTML=`<div class="modal-box" role="dialog" aria-modal="true" aria-label="${d.n}"><button class="modal-x" id="mx">إغلاق</button><div class="dev-img big">${art(d.t)}</div><div class="dev-top"><span class="year-label">${d.y}</span><span class="cat-tag">${CATS[d.c]}</span></div><h2>${d.n}</h2><p class="co">${d.co}</p><p class="lead">${d.d}</p><div class="fact"><b>لماذا يهم؟</b><p>${d.w}</p></div><div class="fact"><b>أبرز مواصفة</b><p>${d.s}</p></div><div class="fact"><b>الإصدارات</b><p>${d.m}</p></div><b>الجينات (${d.g.length})</b><div class="genes">${d.g.map(chip).join("")}</div>${d.p.length?`<p class="inherit">ورث من: ${d.p.map(lk).join(" ")}</p>`:""}${kids.length?`<p class="inherit">أورث: ${kids.map(k=>lk(k.id)).join(" ")}</p>`:""}</div>`;
+ m.hidden=false;document.body.classList.add("noscroll");m.scrollTop=0;
+ $("#mx").addEventListener("click",closeDev);m.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openDev(b.dataset.open)));
+}
+function closeDev(){$("#devModal").hidden=true;document.body.classList.remove("noscroll");}
+$("#devModal").addEventListener("click",e=>{if(e.target.id==="devModal")closeDev();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDev();});
+$("#deviceList").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)openDev(c.dataset.id);});
+$("#deviceList").addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest("[data-id]");if(c)openDev(c.dataset.id);}});
 function initCmp(){
  const o=[...DEVICES].sort((a,b)=>a.y-b.y).map(d=>`<option value="${d.id}">${d.n} (${d.y})</option>`).join("");
  ["A","B"].forEach(k=>{const s=$("#cmp"+k);s.innerHTML=o;s.addEventListener("change",drawCmp);});
@@ -335,6 +408,26 @@ function heroArt(){
  $("#heroArt").innerHTML=s+`<circle cx="160" cy="160" r="52" class="hc"/>${mini("smartai",160,160,74)}</svg>`;
 }
 heroArt();showStage(0);
+
+function phoneQ(){const ps=PHONES.filter(p=>p.cpu),p=shuf(ps)[0];return mk(p.cpu,shuf(ps.filter(x=>x!==p)).slice(0,3).map(x=>x.cpu),`أي معالج يعمل داخل «${p.n}»؟`,`${p.n} (${p.y}) من ${p.co}: ${p.nw}.`);}
+let encView="phones",era="all";
+const ERAS=[["all","الكل",()=>true],["a","قبل 2000",y=>y<2000],["b","2000–2009",y=>y>=2000&&y<2010],["c","2010–2019",y=>y>=2010&&y<2020],["d","2020 وما بعد",y=>y>=2020]];
+const fmt=n=>n>=1e9?`${+(n/1e9).toFixed(1)} مليار`:n>=1e6?`${+(n/1e6).toFixed(1)} مليون`:n.toLocaleString("en");
+function renderEnc(){
+ const nav=$("#encNav");
+ nav.innerHTML=[["phones","الهواتف"],["chips","المعالجات"]].map(([k,v])=>`<button class="${k===encView?'active':''}" data-v="${k}">${v}</button>`).join("");
+ nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{encView=b.dataset.v;renderEnc();}));
+ const body=$("#encBody");
+ if(encView==="phones"){
+  const f=ERAS.find(e=>e[0]===era)[2];
+  body.innerHTML=`<p class="section-intro">${PHONES.length} هاتفًا مفصليًا: ما المعالج الذي عمل بداخل كل منها، وما الذي جاء به لأول مرة.</p><div class="timeline-nav">${ERAS.map(e=>`<button class="${e[0]===era?'active':''}" data-e="${e[0]}">${e[1]}</button>`).join("")}</div><div class="dev-grid">${PHONES.filter(p=>f(p.y)).sort((a,b)=>a.y-b.y).map(p=>`<article class="dev"><div class="dev-img">${art(p.t)}</div><div class="dev-top"><span class="year-label">${p.y}</span><span class="cat-tag">${p.co}</span></div><h3>${p.n}</h3><p class="spec">${p.cpu?"المعالج: "+p.cpu:"الأبرز: "+p.k}</p><p>${p.note}</p><p class="inherit">الجديد: ${p.nw}</p></article>`).join("")}</div><p class="note">الأرقام تقريبية وقد تختلف بحسب المصدر والإصدار والسوق؛ راجع المصادر الرسمية قبل الاقتباس.</p>`;
+  body.querySelectorAll("[data-e]").forEach(b=>b.addEventListener("click",()=>{era=b.dataset.e;renderEnc();}));
+ }else{
+  const ds=DEVICES.filter(d=>d.g.includes("compute"));
+  body.innerHTML=`<div class="thesis"><b>من 2300 إلى 19 مليار ترانزستور</b><p>خلال 52 عامًا تضاعف عدد الترانزستورات في المعالج الواحد نحو 8 ملايين مرة. هذا ما حوّل حاسوب الغرفة إلى جهاز في الجيب.</p></div><p class="section-intro">المعالج هو الدماغ الذي ينفذ التعليمات. الأعمدة بمقياس لوغاريتمي، فكل خطوة فيها تعني قفزة كبيرة في العدد.</p><div class="chart">${CHIPS.map(c=>`<div class="bar-row wide"><span>${c.y} ${c.n}</span><div class="bar"><i class="c-pc" style="width:${(Math.log10(c.tr)-3)/7.5*100}%"></i></div><b>${fmt(c.tr)}</b></div>`).join("")}</div><div class="dev-grid">${CHIPS.map(c=>`<article class="dev"><div class="dev-img">${art("chip")}</div><span class="year-label">${c.y}</span><h3>${c.n}</h3><p class="spec">${fmt(c.tr)} ترانزستور</p><p>${c.note}</p></article>`).join("")}</div><div class="link-box"><b>الجين المرتبط: المعالجة</b><p>يحمله ${ds.length} من ${DEVICES.length} جهازًا في المنصة: ${ds.map(d=>d.n).join("، ")}.</p></div><p class="note">أعداد الترانزستورات تقريبية كما أعلنتها الشركات المصنّعة أو وُثّقت في مراجع عامة.</p>`;
+ }
+}
+renderEnc();
 
 </script>
 </body>
