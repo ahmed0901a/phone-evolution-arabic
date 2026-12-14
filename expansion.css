@@ -1,0 +1,36 @@
+/* توسعة جينوم التقنية — إضافات متوافقة مع الهوية الحالية */
+.expansion-intro{color:var(--muted);max-width:850px;margin:0 0 18px}
+.expansion-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.expansion-toolbar button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 14px;font-weight:800;color:var(--navy);cursor:pointer}
+.expansion-toolbar button.active{background:var(--navy);color:#fff}
+.expansion-stage{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:.75fr 1.25fr;box-shadow:0 10px 30px #17354c0a}
+.expansion-art{min-height:280px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(145deg,#dff2ff,#b5d7e8)}
+.expansion-art .big-icon{font-size:clamp(70px,12vw,120px);filter:drop-shadow(0 12px 14px #12354b33);z-index:1}
+.expansion-art:before,.expansion-art:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:260px;height:260px}
+.expansion-art:after{width:180px;height:180px}
+.expansion-art .art-year{position:absolute;bottom:12px;right:18px;font-size:38px;font-weight:900;color:#174b6b33}
+.expansion-copy{padding:24px}
+.expansion-copy h3{font-size:23px;margin:4px 0}
+.expansion-copy p{color:#526679}
+.expansion-copy ul{padding-right:22px}
+.expansion-copy li{padding:3px 0}
+.expansion-fact{background:#fff8e9;border:1px solid #f5e4bb;padding:12px 15px;border-radius:12px;margin-top:14px;color:#665333}
+.expansion-actions{display:flex;gap:10px;margin-top:18px}
+.expansion-actions button{flex:1}
+.expansion-progress{height:8px;border-radius:20px;background:#edf2f6;overflow:hidden;margin:12px 0 18px}
+.expansion-progress i{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}
+.future-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.future-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.future-card .future-icon{font-size:34px}
+.future-card h3{margin:5px 0;font-size:18px}
+.future-card p{color:var(--muted);margin:5px 0}
+.future-label{display:inline-block;background:#fff4dc;color:#765315;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:900;margin-top:8px}
+.expansion-source{font-size:12px;color:var(--muted);margin-top:18px;line-height:2}
+.expansion-source a{margin-left:10px}
+@media(max-width:700px){
+ .expansion-stage{grid-template-columns:1fr}
+ .expansion-art{min-height:190px}
+ .expansion-copy{padding:18px}
+ .future-grid{grid-template-columns:1fr}
+ .expansion-actions button{padding:9px 8px}
+}
