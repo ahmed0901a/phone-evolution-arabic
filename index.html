@@ -27,6 +27,16 @@
 .time-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;max-width:520px;margin:0 auto}.orbit-svg{width:100%;height:auto;display:block}.ring{fill:none;stroke:#dbe5ec;stroke-dasharray:3 4}.link{stroke:#9bb4c6;stroke-width:1.2;opacity:.55}.core{fill:#102b46}.gdot{fill:#cfdbe4}.gdot.lit{fill:#dff2ff;stroke:#246b9b;stroke-width:1.5}
 #timeRange{width:100%;accent-color:var(--blue);margin:10px 0}.time-actions{text-align:center}.phase{font-weight:800;color:var(--navy);text-align:center;margin:10px 0 0}.time-box .note{text-align:center;min-height:22px}.time-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.time-stats div{background:#f3f8fb;border-radius:12px;padding:8px 4px}.time-stats b{display:block;color:var(--blue);font-size:22px}.time-stats span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
 
+
+/* أقسام التوسعة */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.topic-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.topic-card h3{margin:4px 0 8px;color:var(--navy)}
+.topic-card p{margin:5px 0;color:var(--muted);font-size:14px}
+.topic-card .topic-year{color:var(--blue);font-weight:900;font-size:13px}
+.topic-callout{background:#eaf4fa;border-right:4px solid var(--blue);padding:15px 18px;border-radius:12px;margin:18px 0}
+.topic-callout p{margin:4px 0;color:#38556b}
+
 </style>
 </head>
 <body>
@@ -64,6 +74,10 @@
       <button class="tab" data-tab="time">⏳ آلة الزمن</button>
       <button class="tab" data-tab="lab">🧪 المختبر</button>
       <button class="tab" data-tab="quiz">اختبر نفسك</button>
+      <button class="tab" data-tab="computers">💻 تطور الحواسيب</button>
+      <button class="tab" data-tab="gaming">🎮 أجهزة الألعاب</button>
+      <button class="tab" data-tab="ai-revolution">🧠 ثورة الذكاء الاصطناعي</button>
+      <button class="tab" data-tab="future">🚀 تكنولوجيا المستقبل 2040</button>
       <button class="tab" data-tab="about">عن المشروع</button>
     </nav>
 
@@ -122,6 +136,75 @@
       <div id="quizResult" class="result-box" hidden></div>
       <button id="submitQuiz" class="primary-btn wide">اعرض نتيجتي</button>
       <button id="retryQuiz" class="secondary-btn wide" hidden>إعادة الاختبار</button>
+    </section>
+
+    <section class="panel" data-panel="computers">
+      <div class="section-heading"><div><span class="eyebrow">من الآلات الحاسبة إلى الحوسبة الحديثة</span><h2>تطور الحواسيب</h2></div></div>
+      <p class="section-intro">رحلة الحاسوب هي قصة تصغير الحجم وزيادة القدرة: من أجهزة ضخمة خُصصت للحسابات العلمية إلى أجهزة شخصية ومحمولة متصلة بالعالم.</p>
+      <div class="topic-grid">
+        <article class="topic-card"><span class="topic-year">1940s–1950s</span><h3>الحواسيب الإلكترونية المبكرة</h3><p>اعتمدت بعض الحواسيب الأولى على الصمامات المفرغة، وشغلت غرفًا كاملة، واستخدمت في الحسابات العلمية والهندسية.</p></article>
+        <article class="topic-card"><span class="topic-year">1950s–1960s</span><h3>عصر الترانزستور</h3><p>حلّ الترانزستور تدريجيًا محل الصمامات المفرغة، فساهم في تقليل الحجم واستهلاك الطاقة وتحسين الاعتمادية.</p></article>
+        <article class="topic-card"><span class="topic-year">1960s–1970s</span><h3>الدوائر المتكاملة</h3><p>جمعت الدوائر المتكاملة مكونات إلكترونية متعددة في شريحة واحدة، ومهّدت لمعالجات أصغر وأكثر تعقيدًا.</p></article>
+        <article class="topic-card"><span class="topic-year">1970s–1980s</span><h3>الحاسوب الشخصي</h3><p>أصبح الحاسوب متاحًا للأفراد والمؤسسات الصغيرة، وظهرت أنظمة وأجهزة ساعدت على انتشار الاستخدام المنزلي والمكتبي.</p></article>
+        <article class="topic-card"><span class="topic-year">1990s–2000s</span><h3>الإنترنت والحواسيب المحمولة</h3><p>غيّر انتشار الإنترنت طريقة التواصل والعمل، وأصبحت الحواسيب المحمولة أكثر شيوعًا وقدرة.</p></article>
+        <article class="topic-card"><span class="topic-year">2010s–اليوم</span><h3>الحوسبة السحابية والمتوازية</h3><p>توسعت مراكز البيانات والمعالجات متعددة الأنوية ووحدات معالجة الرسوميات، وأصبح الوصول إلى خدمات حاسوبية قوية ممكنًا عبر الشبكة.</p></article>
+      </div>
+      <div class="topic-callout"><b>الفكرة الأساسية</b><p>لم يتطور الحاسوب في اتجاه السرعة فقط؛ بل تطور أيضًا في سهولة الاستخدام، والاتصال، والتخزين، وكفاءة الطاقة.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>الجيل التقني</th><th>السمة البارزة</th><th>الأثر</th></tr></thead><tbody>
+      <tr><td>الصمامات المفرغة</td><td>مكونات كبيرة واستهلاك مرتفع للطاقة</td><td>بدايات الحوسبة الإلكترونية</td></tr>
+      <tr><td>الترانزستور</td><td>حجم أصغر واعتمادية أفضل</td><td>أجهزة أكثر عملية</td></tr>
+      <tr><td>الدوائر المتكاملة</td><td>مكونات كثيرة على شريحة</td><td>تمهيد المعالجات الحديثة</td></tr>
+      <tr><td>المعالجات الدقيقة</td><td>وحدة معالجة على شريحة</td><td>انتشار الحواسيب الشخصية</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="panel" data-panel="gaming">
+      <div class="section-heading"><div><span class="eyebrow">من اللعب المنزلي إلى العوالم المتصلة</span><h2>تطور أجهزة الألعاب</h2></div></div>
+      <p class="section-intro">تطورت أجهزة الألعاب من تجارب إلكترونية بسيطة إلى منصات ترفيه متكاملة تجمع الرسوميات والصوت والاتصال واللعب الجماعي.</p>
+      <div class="topic-grid">
+        <article class="topic-card"><span class="topic-year">1970s</span><h3>البدايات المنزلية</h3><p>قدمت الأجهزة المنزلية الأولى ألعابًا بسيطة، وكان بعضها يعتمد على توصيل الجهاز بالتلفاز.</p></article>
+        <article class="topic-card"><span class="topic-year">1980s</span><h3>انتشار أجهزة 8-bit</h3><p>ساعدت أجهزة مثل Nintendo Entertainment System على ترسيخ ألعاب المنصات والشخصيات الشهيرة في المنازل.</p></article>
+        <article class="topic-card"><span class="topic-year">1990s</span><h3>الانتقال إلى 3D والأقراص</h3><p>أتاحت المعالجة الأقوى والوسائط الضوئية عوالم ثلاثية الأبعاد وتجارب صوتية وبصرية أوسع.</p></article>
+        <article class="topic-card"><span class="topic-year">2000s</span><h3>اللعب عبر الإنترنت</h3><p>أصبحت الشبكات جزءًا مهمًا من التجربة، وانتشرت المنافسات والتحديثات والمحتويات الإضافية.</p></article>
+        <article class="topic-card"><span class="topic-year">2010s</span><h3>الألعاب كخدمات</h3><p>توسعت المتاجر الرقمية واللعب المشترك والبث، وأصبحت الألعاب تتلقى تحديثات مستمرة بعد الإطلاق.</p></article>
+        <article class="topic-card"><span class="topic-year">2020s</span><h3>سرعة وواقعية وانغماس</h3><p>تطورت سرعة التحميل وتتبع الأشعة وتقنيات الواقع الافتراضي، مع استمرار نمو اللعب السحابي.</p></article>
+      </div>
+      <div class="topic-callout"><b>كيف تغيّرت تجربة اللاعب؟</b><p>لم تعد اللعبة مرتبطة بجهاز واحد أو لاعب واحد؛ فالمنصات الحديثة تربط اللاعبين والمجتمعات والمحتوى الرقمي عبر الإنترنت.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>العنصر</th><th>قديمًا</th><th>حديثًا</th></tr></thead><tbody>
+      <tr><td>وسيط الألعاب</td><td>أشرطة ووسائط مادية</td><td>تنزيل رقمي ووسائط متنوعة</td></tr>
+      <tr><td>اللعب الجماعي</td><td>غالبًا محلي</td><td>محلي وعبر الإنترنت</td></tr>
+      <tr><td>الرسوميات</td><td>ثنائية الأبعاد غالبًا</td><td>عوالم ثلاثية الأبعاد عالية التفاصيل</td></tr>
+      <tr><td>التحديثات</td><td>محدودة بعد الشراء</td><td>تحديثات ومحتوى مستمر</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="panel" data-panel="ai-revolution">
+      <div class="section-heading"><div><span class="eyebrow">من القواعد إلى النماذج التوليدية</span><h2>ثورة الذكاء الاصطناعي</h2></div></div>
+      <p class="section-intro">الذكاء الاصطناعي مجال يطوّر أنظمة تستطيع تنفيذ مهام تتطلب عادةً قدرات بشرية مثل التعرّف على الأنماط وفهم اللغة والتنبؤ والمساعدة في اتخاذ القرار.</p>
+      <div class="topic-grid">
+        <article class="topic-card"><span class="topic-year">1950s–1960s</span><h3>البدايات والأفكار المؤسسة</h3><p>ظهرت أسئلة مبكرة حول إمكانية جعل الآلات تنفذ مهام توصف بالذكية، وبدأت أبحاث الذكاء الاصطناعي كمجال علمي.</p></article>
+        <article class="topic-card"><span class="topic-year">1970s–1980s</span><h3>الأنظمة الخبيرة</h3><p>استخدمت برامج قواعد ومعرفة متخصصة للمساعدة في حل مشكلات محددة ضمن مجالات ضيقة.</p></article>
+        <article class="topic-card"><span class="topic-year">1990s–2000s</span><h3>التعلم الآلي</h3><p>توسعت الأساليب التي تتعلم الأنماط من البيانات بدل الاعتماد الكامل على قواعد يكتبها الإنسان يدويًا.</p></article>
+        <article class="topic-card"><span class="topic-year">2010s</span><h3>التعلم العميق</h3><p>حققت الشبكات العصبية العميقة تقدمًا كبيرًا في تحليل الصور والصوت واللغة، مع توفر بيانات وقدرات حوسبة أكبر.</p></article>
+        <article class="topic-card"><span class="topic-year">2020s</span><h3>الذكاء الاصطناعي التوليدي</h3><p>ظهرت نماذج قادرة على إنتاج نصوص وصور وأصوات ومساعدة المستخدمين في البرمجة والتعلم والإبداع.</p></article>
+        <article class="topic-card"><span class="topic-year">المستقبل القريب</span><h3>أنظمة متعددة الوسائط</h3><p>يتجه التطور إلى أنظمة تتعامل مع النص والصورة والصوت والفيديو، مع اهتمام أكبر بالدقة والخصوصية والسلامة.</p></article>
+      </div>
+      <div class="topic-callout"><b>فرص ومسؤوليات</b><p>يمكن للذكاء الاصطناعي دعم الطب والتعليم والبحث والصناعة، لكنه يحتاج إلى مراجعة بشرية والانتباه إلى التحيز والخصوصية والأخطاء.</p></div>
+    </section>
+
+    <section class="panel" data-panel="future">
+      <div class="section-heading"><div><span class="eyebrow">سيناريوهات محتملة وليست تنبؤات مؤكدة</span><h2>تكنولوجيا المستقبل 2040</h2></div></div>
+      <p class="section-intro">كيف قد تبدو الحياة التقنية في عام 2040؟ لا يمكن الجزم بشكل المستقبل، لكن الاتجاهات البحثية الحالية تساعدنا على تخيل احتمالات واقعية ومناقشة تحدياتها.</p>
+      <div class="topic-grid">
+        <article class="topic-card"><span class="topic-year">احتمال 1</span><h3>مساعدون أذكياء أكثر تكاملًا</h3><p>قد تصبح المساعدات الرقمية قادرة على فهم السياق وتنفيذ مهام متعددة عبر الأجهزة، مع ضرورة منح المستخدم تحكمًا واضحًا.</p></article>
+        <article class="topic-card"><span class="topic-year">احتمال 2</span><h3>طب أكثر تخصيصًا</h3><p>قد تساعد أدوات تحليل البيانات والذكاء الاصطناعي الأطباء في تقدير المخاطر واختيار خطط علاجية تناسب الحالات، دون الاستغناء عن الطبيب.</p></article>
+        <article class="topic-card"><span class="topic-year">احتمال 3</span><h3>واقع ممتد</h3><p>قد تتداخل العناصر الرقمية مع البيئة الواقعية في التعليم والتدريب والتصميم، عبر نظارات وأجهزة أخف وأكثر راحة.</p></article>
+        <article class="topic-card"><span class="topic-year">احتمال 4</span><h3>روبوتات في الحياة اليومية</h3><p>قد تنتشر روبوتات متخصصة في المستودعات والرعاية والخدمات المنزلية، بحسب التكلفة ومستوى الأمان والموثوقية.</p></article>
+        <article class="topic-card"><span class="topic-year">احتمال 5</span><h3>طاقة وشبكات أذكى</h3><p>قد تسهم الشبكات الذكية والتخزين الأفضل للطاقة في إدارة الاستهلاك ودمج مصادر الطاقة المتجددة بكفاءة أكبر.</p></article>
+        <article class="topic-card"><span class="topic-year">احتمال 6</span><h3>حوسبة ومواد جديدة</h3><p>قد تتقدم الحوسبة المتخصصة والمواد المتقدمة، لكن انتقال الابتكارات من المختبر إلى الاستخدام الواسع يحتاج وقتًا واختبارات.</p></article>
+      </div>
+      <div class="topic-callout"><b>ما الذي سيحدد شكل 2040؟</b><p>العلم والاقتصاد والقوانين والبنية التحتية وثقة الناس؛ فالتقدم التقني لا يعتمد على الاختراع وحده، بل على كيفية استخدامه وتنظيمه.</p></div>
+      <p class="note">هذا القسم يعرض احتمالات مستقبلية للتفكير والنقاش، ولا يقدم وعودًا بأن هذه التقنيات ستتحقق حتمًا بحلول عام 2040.</p>
     </section>
 
     <section class="panel" data-panel="about">
